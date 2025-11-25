@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Resident – 실거래가 조회</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">RealEstate Dashboard</div>
+    <div class="nav-menu">
+        <a href="/">Home</a>
+        <a href="/#people">People</a>
+        <a href="/resident">Resident</a>
+        <a href="/#prediction">Prediction</a>
+    </div>
+</div>
+
+<section style="padding-top:140px; color:white;">
+    <h2 class="title">Resident – 실거래가 검색</h2>
+
+    <div class="box">
+        <label>거래 유형</label>
+        <select id="tp">
+            <option>아파트</option>
+            <option>연립다세대</option>
+            <option>단독다가구</option>
+            <option>오피스텔</option>
+        </select><br><br>
+
+        <label>주소 방식</label>
+        <select id="addr">
+            <option>지번</option>
+            <option>도로명</option>
+        </select><br><br>
+
+        <input id="sido" placeholder="시도명 (ex: 서울특별시)">
+        <input id="sigungu" placeholder="시군구명 (ex: 광진구)">
+        <input id="road" placeholder="도로명 (ex: 자양로)">
+        <input id="bldg" placeholder="단지명 (ex: 광남캐스빌)">
+
+        <button onclick="runSearch()">검색 실행</button>
+    </div>
+
+    <div id="result-area" class="box" style="margin-top:30px; display:none;"></div>
+</section>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
