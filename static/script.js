@@ -1,4 +1,4 @@
-function runSearch() {
+async function runSearch() {
     const tp = document.getElementById("tp").value;
     const addr = document.getElementById("addr").value;
     const sido = document.getElementById("sido").value;
@@ -6,32 +6,36 @@ function runSearch() {
     const road = document.getElementById("road").value;
     const bldg = document.getElementById("bldg").value;
 
-    fetch("/api/crawl", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ tp, addr, sido, sigungu, road, bldg })
-    })
-    .then(res => res.json())
-    .then(data => {
-        const area = document.getElementById("result-area");
+    const payload = {
+        tp: tp,
+        addr: addr,
+        sido: sido,
+        sigungu: sigungu,
+        road: road,
+        bldg: bldg
+    };
 
-        if (!data.success) {
-            area.style.display = "block";
-            area.innerHTML = "<b>결과 없음 또는 주소 불일치</b>";
-            return;
-        }
+    // 🚨 여기 URL에 네 FastAPI 서버 주소 넣어야 함
+    const API_URL = "https://strifeless-transitionally-concha.ngrok-free.dev/api/crawl";
 
-        const d = data.data;
 
-        area.style.display = "block";
-        area.innerHTML = `
-            <h3>검색 결과</h3>
-            <p>전용면적: ${d["전용면적"]}</p>
-            <p>계약기간: ${d["계약기간"]}</p>
-            <p>보증금: ${d["보증금"]}</p>
-            <p>월세: ${d["월세"]}</p>
-            <p>종전보증금: ${d["종전보증금"]}</p>
-            <p>종전월세: ${d["종전월세"]}</p>
-        `;
-    });
+    document.getElementById("result-area").style.display = "block";
+    document.getElementById("result-area").innerHTML = "조회 중입니다...";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        document.getElementById("result-area").innerHTML =
+            "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+    } 
+    catch (err) {
+        document.getElementById("result-area").innerHTML = "오류 발생: " + err;
+    }
 }

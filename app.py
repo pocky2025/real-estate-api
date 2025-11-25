@@ -7,12 +7,11 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],     # Netlify 프론트엔드 접근 허용
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# 요청 받을 모델
 class CrawlerInput(BaseModel):
     tp: str
     addr: str
@@ -29,10 +28,10 @@ def crawl(data: CrawlerInput):
         data.sido,
         data.sigungu,
         data.road,
-        data.bldg
+        data.bldg,
     )
-    return {"status": "success", "data": result}
+    return {"data": result}
 
-@app.get("/")
-def home():
-    return {"message": "FastAPI server running"}
+@app.get("/api/hello")
+def hello():
+    return {"msg": "Hello from FastAPI!"}
